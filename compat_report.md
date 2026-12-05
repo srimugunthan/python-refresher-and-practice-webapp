@@ -1,0 +1,309 @@
+# Pyodide compatibility report
+
+Blocks: 634 — ok: 331, error: 290, syntax: 13
+
+`error` includes blocks that depend on names from earlier blocks in the same step (each block ran in a fresh namespace), need stdin, files or network.
+
+- **1.1** Interpreter vs script execution, `.py` files — error: `NameError: name '__file__' is not defined`
+- **1.1** Interpreter vs script execution, `.py` files — error: `NameError: name 'main' is not defined`
+- **1.7** Comments and docstrings — error: `NameError: name 'json' is not defined`
+- **1.8** `print()` and `input()` — error: `NameError: name 'sys' is not defined`
+- **1.8** `print()` and `input()` — error: `EOFError: input() needs stdin`
+- **1.8** `print()` and `input()` — error: `EOFError: input() needs stdin`
+- **1.8** `print()` and `input()` — error: `EOFError: input() needs stdin`
+- **1.8** `print()` and `input()` — error: `EOFError: input() needs stdin`
+- **2.4** `id()`, `type()`, mutability vs immutability — error: `TypeError: 'str' object does not support item assignment`
+- **2.4** `id()`, `type()`, mutability vs immutability — error: `NameError: name 'sys' is not defined`
+- **2.7** Numeric types: `int`, `float`, `complex` — error: `NameError: name 'sys' is not defined`
+- **2.7** Numeric types: `int`, `float`, `complex` — error: `NameError: name 'sys' is not defined`
+- **2.7** Numeric types: `int`, `float`, `complex` — error: `NameError: name 'Decimal' is not defined`
+- **2.7** Numeric types: `int`, `float`, `complex` — error: `NameError: name 'cmath' is not defined`
+- **2.9** `str` (Unicode by default) — error: `NameError: name 'unicodedata' is not defined`
+- **2.9** `str` (Unicode by default) — error: `UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte`
+- **2.9** `str` (Unicode by default) — error: `TypeError: 'str' object does not support item assignment`
+- **2.10** `None` / `NoneType` — error: `NameError: name 'types' is not defined`
+- **2.12** Type hints and annotations — syntax: `SyntaxError: invalid syntax (line 1)`
+- **2.12** Type hints and annotations — error: `NameError: name 'Any' is not defined`
+- **2.12** Type hints and annotations — error: `NameError: name 'Optional' is not defined`
+- **2.12** Type hints and annotations — error: `TypeError: isinstance() argument 2 cannot be a parameterized generic`
+- **2.12** Type hints and annotations — error: `NameError: name 'typing' is not defined`
+- **2.13** PEP 649/749: deferred evaluation of annotations (3.14) and `annotationlib` — error: `NameError: name 'Undefined' is not defined`
+- **2.13** PEP 649/749: deferred evaluation of annotations (3.14) and `annotationlib` — error: `NameError: name 'get_annotations' is not defined`
+- **2.13** PEP 649/749: deferred evaluation of annotations (3.14) and `annotationlib` — error: `NameError: name 'inspect' is not defined`
+- **3.2** Arithmetic — error: `NameError: name 'math' is not defined`
+- **3.2** Arithmetic — error: `OverflowError: (68, 'Result not representable')`
+- **3.2** Arithmetic — error: `NameError: name 'math' is not defined`
+- **3.2** Arithmetic — error: `NameError: name 'math' is not defined`
+- **3.3** Comparison — error: `TypeError: '<' not supported between instances of 'int' and 'str'`
+- **3.3** Comparison — error: `NameError: name 'total_ordering' is not defined`
+- **3.5** Bitwise: `& | ^ ~ << >>` — error: `ValueError: negative shift count`
+- **3.7** Identity: `is`, `is not` — error: `NameError: name 'sys' is not defined`
+- **3.7** Identity: `is`, `is not` — error: `TypeError: compile() missing required argument 'mode' (pos 3)`
+- **3.8** Membership: `in`, `not in` — error: `NameError: name 'timeit' is not defined`
+- **3.8** Membership: `in`, `not in` — error: `TypeError: cannot use 'list' as a set element (unhashable type: 'list')`
+- **3.9** The walrus operator `:=` — error: `NameError: name 're' is not defined`
+- **3.11** How operators work: overloading and the `operator` module — error: `NameError: name 'reduce' is not defined`
+- **4.4** `for` loops — error: `OverflowError: Python int too large to convert to C ssize_t`
+- **4.4** `for` loops — error: `ValueError: zip() argument 2 is shorter than argument 1`
+- **4.4** `for` loops — error: `NameError: name 'z' is not defined`
+- **4.8** `match` / `case`: structural pattern matching (3.10+) — syntax: `SyntaxError: name capture 'pattern_1' makes remaining patterns unreachable (line 2)`
+- **4.8** `match` / `case`: structural pattern matching (3.10+) — error: `NameError: name 'Enum' is not defined`
+- **4.8** `match` / `case`: structural pattern matching (3.10+) — error: `NameError: name 'dataclass' is not defined`
+- **4.9** Multiple exception types in `except` (Python 3.14 shorthand) — error: `NameError: name 'risky' is not defined`
+- **5.2** Strings — error: `NameError: name 's' is not defined`
+- **5.3** f-strings — error: `NameError: name 'name' is not defined`
+- **5.3** f-strings — error: `NameError: name 'name' is not defined`
+- **5.3** f-strings — error: `NameError: name 'x' is not defined`
+- **5.4** t-strings (PEP 750, Python 3.14) — error: `NameError: name 'name' is not defined`
+- **5.4** t-strings (PEP 750, Python 3.14) — error: `NameError: name 'convert' is not defined`
+- **5.5** Lists — error: `NameError: name 'a' is not defined`
+- **5.6** Tuples and named tuples — error: `NameError: name 't' is not defined`
+- **5.6** Tuples and named tuples — error: `AttributeError: can't set attribute`
+- **5.7** Sets and frozensets — error: `AttributeError: 'frozenset' object has no attribute 'add'`
+- **5.8** Dictionaries — error: `KeyError: 'z'`
+- **5.8** Dictionaries — error: `TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`
+- **5.8** Dictionaries — error: `RuntimeError: dictionary changed size during iteration`
+- **5.8** Dictionaries — error: `TypeError: 'mappingproxy' object does not support item assignment`
+- **5.8** Dictionaries — error: `NameError: name 'frozendict' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'deque' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'deque' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'Counter' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'Counter' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'Counter' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'defaultdict' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'dd' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'defaultdict' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'OrderedDict' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'OrderedDict' is not defined`
+- **5.9** The `collections` module — error: `NameError: name 'ChainMap' is not defined`
+- **5.10** The `array` module — error: `NameError: name 'a' is not defined`
+- **5.10** The `array` module — error: `NameError: name 'A' is not defined`
+- **5.12** Nested data structures — error: `NameError: name 'cfg' is not defined`
+- **6.2** `def`, parameters, return values — error: `NameError: name 'multi' is not defined`
+- **6.2** `def`, parameters, return values — error: `NameError: name 'add' is not defined`
+- **6.4** Keyword arguments; positional-only (`/`) and keyword-only (`*`) — error: `NameError: name 'po' is not defined`
+- **6.4** Keyword arguments; positional-only (`/`) and keyword-only (`*`) — error: `TypeError: kwonly() takes 0 positional arguments but 1 was given`
+- **6.5** `*args` and `**kwargs` — error: `NameError: name 'f2' is not defined`
+- **6.6** Variable scope: LEGB; `global` and `nonlocal` — error: `UnboundLocalError: cannot access local variable 'x' where it is not associated with a value`
+- **6.7** Lambda expressions — error: `NameError: name 'operator' is not defined`
+- **6.8** Recursion — error: `RecursionError: maximum recursion depth exceeded`
+- **6.8** Recursion — error: `NameError: name 'functools' is not defined`
+- **6.8** Recursion — error: `RecursionError: maximum recursion depth exceeded`
+- **6.9** Higher-order functions: `map`, `filter`, `reduce` — error: `NameError: name 'operator' is not defined`
+- **6.9** Higher-order functions: `map`, `filter`, `reduce` — error: `NameError: name 'reduce' is not defined`
+- **6.10** Closures — error: `NameError: name 'functools' is not defined`
+- **6.11** Decorators (function and class decorators, `functools.wraps`) — error: `NameError: name 'log_calls' is not defined`
+- **6.11** Decorators (function and class decorators, `functools.wraps`) — error: `NameError: name 'inspect' is not defined`
+- **6.11** Decorators (function and class decorators, `functools.wraps`) — error: `NameError: name 'wraps' is not defined`
+- **6.11** Decorators (function and class decorators, `functools.wraps`) — error: `NameError: name 'tag' is not defined`
+- **6.11** Decorators (function and class decorators, `functools.wraps`) — error: `NameError: name 'typecheck' is not defined`
+- **6.11** Decorators (function and class decorators, `functools.wraps`) — error: `NameError: name 'functools' is not defined`
+- **6.11** Decorators (function and class decorators, `functools.wraps`) — error: `NameError: name 'wraps' is not defined`
+- **6.12** Docstrings and function annotations — error: `NameError: name 'inspect' is not defined`
+- **6.12** Docstrings and function annotations — error: `NameError: name 'area2' is not defined`
+- **6.13** `functools` — error: `NameError: name 'partial' is not defined`
+- **6.13** `functools` — error: `NameError: name 'calls' is not defined`
+- **6.14** Version notes (verified on 3.13.18, 3.14.10, 3.15.2) — error: `NameError: name 'functools' is not defined`
+- **7.3** Instance vs class attributes — error: `NameError: name 'd' is not defined`
+- **7.5** Encapsulation conventions and name mangling — error: `NameError: name 'Account' is not defined`
+- **7.6** Inheritance and `super()` — error: `NameError: name 'Animal' is not defined`
+- **7.7** Multiple inheritance and the MRO — error: `NameError: name 'A' is not defined`
+- **7.10** Magic (dunder) methods and operator overloading — error: `TypeError: cannot use 'EqNoHash' as a set element (unhashable type: 'EqNoHash')`
+- **7.10** Magic (dunder) methods and operator overloading — error: `AttributeError: 'Bag' object has no attribute 'append'`
+- **7.11** Properties — error: `NameError: name 'functools' is not defined`
+- **7.11** Properties — error: `NameError: name 'Circle' is not defined`
+- **7.12** `dataclasses` — error: `NameError: name 'Point' is not defined`
+- **7.12** `dataclasses` — error: `NameError: name 'dataclass' is not defined`
+- **7.12** `dataclasses` — error: `NameError: name 'dataclass' is not defined`
+- **7.12** `dataclasses` — error: `NameError: name 'dataclass' is not defined`
+- **7.12** `dataclasses` — error: `NameError: name 'dataclass' is not defined`
+- **7.13** Enums — error: `NameError: name 'IntEnum' is not defined`
+- **7.13** Enums — error: `NameError: name 'Flag' is not defined`
+- **7.13** Enums — error: `NameError: name 'Enum' is not defined`
+- **7.13** Enums — error: `NameError: name 'Enum' is not defined`
+- **7.14** Metaclasses, `__new__` vs `__init__`, `__init_subclass__` — error: `TypeError: test_x must be a method`
+- **7.14** Metaclasses, `__new__` vs `__init__`, `__init_subclass__` — error: `TypeError: Child must define run()`
+- **7.15** `__slots__` — error: `NameError: name 'sys' is not defined`
+- **7.16** Structural subtyping with `Protocol` — error: `NameError: name 'Protocol' is not defined`
+- **7.16** Structural subtyping with `Protocol` — error: `NameError: name 'Protocol' is not defined`
+- **7.16** Structural subtyping with `Protocol` — error: `NameError: name 'Protocol' is not defined`
+- **8.4** Raising exceptions (`raise`) — error: `ValueError: `
+- **8.4** Raising exceptions (`raise`) — error: `NameError: name 'pct' is not defined`
+- **8.5** Custom exception classes — error: `NameError: name 'pickle' is not defined`
+- **8.7** `assert` — error: `NameError: name 'condition' is not defined`
+- **8.8** Exception groups (`ExceptionGroup`, `except*`, since 3.11) — error: `NameError: name 'eg' is not defined`
+- **8.8** Exception groups (`ExceptionGroup`, `except*`, since 3.11) — error: `NameError: name 'eg' is not defined`
+- **8.9** Context managers and cleanup (`with`, `contextlib`) — error: `FileNotFoundError: [Errno 44] No such file or directory: 'f.txt'`
+- **8.9** Context managers and cleanup (`with`, `contextlib`) — error: `ValueError: boom`
+- **8.9** Context managers and cleanup (`with`, `contextlib`) — error: `NameError: name 'contextlib' is not defined`
+- **8.9** Context managers and cleanup (`with`, `contextlib`) — error: `NameError: name 'contextlib' is not defined`
+- **8.9** Context managers and cleanup (`with`, `contextlib`) — error: `NameError: name 'contextlib' is not defined`
+- **8.9** Context managers and cleanup (`with`, `contextlib`) — error: `NameError: name 'contextlib' is not defined`
+- **8.10** Practical patterns — error: `NameError: name 'traceback' is not defined`
+- **8.10** Practical patterns — error: `NameError: name 'log' is not defined`
+- **9.1** The mental model — error: `NameError: name 'thing' is not defined`
+- **9.2** Iterables vs iterators — error: `NameError: name 'lst' is not defined`
+- **9.3** `iter()` and `next()` — error: `NameError: name 'it' is not defined`
+- **9.4** Generator functions (`yield`) — error: `NameError: name 'inspect' is not defined`
+- **9.4** Generator functions (`yield`) — error: `NameError: name 'itertools' is not defined`
+- **9.8** Coroutines: generator-based (legacy) — error: `NameError: name 'types' is not defined`
+- **9.8** Coroutines: generator-based (legacy) — error: `NameError: name 'asyncio' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'it' is not defined`
+- **9.9** `itertools` — error: `NameError: name 'path' is not defined`
+- **10.3** Where Python looks — error: `NameError: name 'tmpmod' is not defined`
+- **10.3** Where Python looks — error: `ModuleNotFoundError: No module named 'cfg'`
+- **10.3** Where Python looks — error: `NameError: name 'sys' is not defined`
+- **10.4** Packages and `__init__.py` — error: `ImportError: attempted relative import with no known parent package`
+- **10.4** Packages and `__init__.py` — error: `ImportError: attempted relative import with no known parent package`
+- **10.4** Packages and `__init__.py` — error: `ImportError: attempted relative import with no known parent package`
+- **10.4** Packages and `__init__.py` — error: `ModuleNotFoundError: No module named 'tm3'`
+- **10.5** Relative vs absolute imports — error: `ModuleNotFoundError: No module named 'shop'`
+- **10.6** The `if __name__ == "__main__"` idiom — error: `SystemExit: 0`
+- **10.6** The `if __name__ == "__main__"` idiom — error: `ModuleNotFoundError: No module named 'shop'`
+- **10.7** Standard library overview — error: `NameError: name 'os' is not defined`
+- **10.7** Standard library overview — error: `NameError: name 'random' is not defined`
+- **10.7** Standard library overview — error: `NameError: name 'dt' is not defined`
+- **10.7** Standard library overview — error: `NameError: name 're' is not defined`
+- **10.7** Standard library overview — error: `NameError: name 'subprocess' is not defined`
+- **10.7** Standard library overview — error: `NameError: name 'logging' is not defined`
+- **10.7** Standard library overview — error: `NameError: name 'argparse' is not defined`
+- **10.8** Namespace packages — error: `ModuleNotFoundError: No module named 'acme'`
+- **10.9** `importlib` — error: `FileNotFoundError: [Errno 44] No such file or directory: '/tmp/plug_x.py'`
+- **10.9** `importlib` — error: `ModuleNotFoundError: No module named 'datapkg'`
+- **10.9** `importlib` — error: `PackageNotFoundError: No package metadata was found for pip`
+- **10.9** `importlib` — error: `AttributeError: 'NoneType' object has no attribute 'loader'`
+- **10.10** What's new in the import system — syntax: `SyntaxError: invalid syntax (line 3)`
+- **10.10** What's new in the import system — error: `ModuleNotFoundError: No module named 'slow_mod'`
+- **11.1** Opening files: `open()` and modes — syntax: `SyntaxError: positional argument follows keyword argument (line 1)`
+- **11.1** Opening files: `open()` and modes — error: `FileExistsError: [Errno 20] File exists: 'a.txt'`
+- **11.1** Opening files: `open()` and modes — error: `NameError: name 'os' is not defined`
+- **11.1** Opening files: `open()` and modes — error: `NameError: name 'os' is not defined`
+- **11.3** Reading and writing text and binary data — error: `UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 1: ordinal not in range(128)`
+- **11.3** Reading and writing text and binary data — error: `TypeError: a bytes-like object is required, not 'str'`
+- **11.3** Reading and writing text and binary data — error: `FileNotFoundError: [Errno 44] No such file or directory: 'b2.bin'`
+- **11.3** Reading and writing text and binary data — error: `NameError: name 'f' is not defined`
+- **11.3** Reading and writing text and binary data — error: `NameError: name 'os' is not defined`
+- **11.3** Reading and writing text and binary data — error: `NameError: name 'tp' is not defined`
+- **11.3** Reading and writing text and binary data — error: `NameError: name 'io' is not defined`
+- **11.4** `pathlib.Path` — error: `NameError: name 'tempfile' is not defined`
+- **11.4** `pathlib.Path` — error: `NameError: name 'Path' is not defined`
+- **11.4** `pathlib.Path` — error: `NameError: name 'PureWindowsPath' is not defined`
+- **11.4** `pathlib.Path` — error: `NameError: name 'p' is not defined`
+- **11.4** `pathlib.Path` — error: `NameError: name 'proj' is not defined`
+- **11.4** `pathlib.Path` — error: `NameError: name 'p' is not defined`
+- **11.4** `pathlib.Path` — error: `NameError: name 'base' is not defined`
+- **11.4** `pathlib.Path` — error: `NameError: name 'base' is not defined`
+- **11.5** CSV, JSON and other formats — error: `NameError: name 'csv' is not defined`
+- **11.5** CSV, JSON and other formats — error: `NameError: name 'csv' is not defined`
+- **11.5** CSV, JSON and other formats — error: `NameError: name 'json' is not defined`
+- **11.5** CSV, JSON and other formats — error: `NameError: name 'json' is not defined`
+- **11.5** CSV, JSON and other formats — error: `NameError: name 'json' is not defined`
+- **11.5** CSV, JSON and other formats — error: `NameError: name 'json' is not defined`
+- **11.5** CSV, JSON and other formats — error: `NameError: name 'json' is not defined`
+- **11.5** CSV, JSON and other formats — error: `NameError: name 'json' is not defined`
+- **11.5** CSV, JSON and other formats — error: `NameError: name 'pickle' is not defined`
+- **11.6** Standard streams: `stdin`, `stdout`, `stderr` — error: `NameError: name 'sys' is not defined`
+- **11.6** Standard streams: `stdin`, `stdout`, `stderr` — error: `NameError: name 'sys' is not defined`
+- **11.6** Standard streams: `stdin`, `stdout`, `stderr` — error: `OSError: [Errno 29] I/O error`
+- **11.6** Standard streams: `stdin`, `stdout`, `stderr` — error: `NameError: name 'argparse' is not defined`
+- **11.6** Standard streams: `stdin`, `stdout`, `stderr` — error: `NameError: name 'sys' is not defined`
+- **11.6** Standard streams: `stdin`, `stdout`, `stderr` — error: `NameError: name 'subprocess' is not defined`
+- **11.6** Standard streams: `stdin`, `stdout`, `stderr` — error: `NameError: name 'sys' is not defined`
+- **11.7** Cheat sheet, pitfalls, exercises — error: `FileNotFoundError: [Errno 44] No such file or directory: 'f.txt'`
+- **12.2** `threading` and the GIL — error: `RuntimeError: can't start new thread`
+- **12.2** `threading` and the GIL — error: `NameError: name 'threading' is not defined`
+- **12.2** `threading` and the GIL — error: `NameError: name 'threading' is not defined`
+- **12.3** `multiprocessing` — error: `ModuleNotFoundError: No module named '_multiprocessing'`
+- **12.3** `multiprocessing` — error: `NameError: name 'Pool' is not defined`
+- **12.3** `multiprocessing` — error: `ModuleNotFoundError: No module named '_posixshmem'`
+- **12.4** `concurrent.futures` — error: `RuntimeError: can't start new thread`
+- **12.4** `concurrent.futures` — error: `NotImplementedError: This Python build lacks multiprocessing.synchronize, usually due to named semaphores being unavailable on this platform.`
+- **12.5** `asyncio` fundamentals — error: `RuntimeError: WebAssembly stack switching not supported in this JavaScript runtime`
+- **12.5** `asyncio` fundamentals — syntax: `SyntaxError: 'await' outside function (line 3)`
+- **12.5** `asyncio` fundamentals — syntax: `SyntaxError: 'await' outside function (line 2)`
+- **12.5** `asyncio` fundamentals — syntax: `SyntaxError: 'async with' outside async function (line 2)`
+- **12.5** `asyncio` fundamentals — syntax: `SyntaxError: 'async with' outside async function (line 2)`
+- **12.6** Async context managers and iterators — syntax: `SyntaxError: 'async with' outside async function (line 5)`
+- **12.6** Async context managers and iterators — syntax: `SyntaxError: asynchronous comprehension outside of an asynchronous function (line 12)`
+- **12.7** Synchronization: queues, locks, semaphores — error: `NameError: name 'threading' is not defined`
+- **12.7** Synchronization: queues, locks, semaphores — syntax: `SyntaxError: 'await' outside function (line 4)`
+- **12.7** Synchronization: queues, locks, semaphores — syntax: `SyntaxError: 'await' outside function (line 4)`
+- **12.7** Synchronization: queues, locks, semaphores — syntax: `SyntaxError: 'await' outside function (line 9)`
+- **12.9** `concurrent.interpreters` (Python 3.14) — error: `ModuleNotFoundError: No module named '_interpreters'`
+- **12.9** `concurrent.interpreters` (Python 3.14) — error: `NameError: name 'interp' is not defined`
+- **12.9** `concurrent.interpreters` (Python 3.14) — error: `ModuleNotFoundError: No module named 'counter_mod'`
+- **12.9** `concurrent.interpreters` (Python 3.14) — error: `NameError: name 'interp' is not defined`
+- **12.9** `concurrent.interpreters` (Python 3.14) — error: `NameError: name 'interp' is not defined`
+- **12.9** `concurrent.interpreters` (Python 3.14) — error: `NameError: name 'interpreters' is not defined`
+- **12.10** `InterpreterPoolExecutor` (Python 3.14) — error: `ImportError: cannot import name 'InterpreterPoolExecutor' from 'concurrent.futures' (/lib/python314.zip/concurrent/futures/__init__.py)`
+- **12.10** `InterpreterPoolExecutor` (Python 3.14) — error: `NameError: name 'InterpreterPoolExecutor' is not defined`
+- **13.2** The `typing` module basics — error: `NameError: name 'Optional' is not defined`
+- **13.3** PEP 604 union syntax: `int | str` *(3.10+)* — error: `TypeError: isinstance() argument 2 cannot be a parameterized generic`
+- **13.4** Generics — error: `NameError: name 'Dog' is not defined`
+- **13.4** Generics — error: `NameError: name 'reveal_type' is not defined`
+- **13.5** `TypedDict`, `NamedTuple`, `Protocol`, `Literal`, `Final` — error: `AttributeError: can't set attribute`
+- **13.5** `TypedDict`, `NamedTuple`, `Protocol`, `Literal`, `Final` — error: `AttributeError: 'NoClose' object has no attribute 'close'`
+- **13.5** `TypedDict`, `NamedTuple`, `Protocol`, `Literal`, `Final` — error: `NameError: name 'runtime_checkable' is not defined`
+- **13.5** `TypedDict`, `NamedTuple`, `Protocol`, `Literal`, `Final` — error: `NameError: name 'typing' is not defined`
+- **13.6** Static type checkers (conceptual: not enforced at runtime) — error: `NameError: name 'reveal_type' is not defined`
+- **13.6** Static type checkers (conceptual: not enforced at runtime) — error: `NameError: name 'something' is not defined`
+- **13.7** `typing.TYPE_CHECKING` and forward references — error: `ModuleNotFoundError: No module named 'models'`
+- **13.7** `typing.TYPE_CHECKING` and forward references — error: `NameError: name 'typing' is not defined`
+- **13.7** `typing.TYPE_CHECKING` and forward references — error: `NameError: name 'Undefined' is not defined`
+- **14.1** Reference counting and garbage collection — error: `NameError: name 'gc' is not defined`
+- **14.3** Shallow vs deep copy (`copy`) — error: `NameError: name 'copy' is not defined`
+- **14.3** Shallow vs deep copy (`copy`) — error: `NameError: name 'copy' is not defined`
+- **14.3** Shallow vs deep copy (`copy`) — error: `NameError: name 'copy' is not defined`
+- **14.6** Weak references (`weakref`) — error: `NameError: name 'weakref' is not defined`
+- **14.6** Weak references (`weakref`) — error: `NameError: name 'Obj' is not defined`
+- **14.6** Weak references (`weakref`) — error: `NameError: name 'weakref' is not defined`
+- **14.6** Weak references (`weakref`) — error: `NameError: name 'Obj' is not defined`
+- **14.6** Weak references (`weakref`) — error: `NameError: name 'weakref' is not defined`
+- **14.6** Weak references (`weakref`) — error: `NameError: name 'weakref' is not defined`
+- **14.6** Weak references (`weakref`) — error: `NameError: name 'Obj' is not defined`
+- **15.1** `unittest` — error: `ModuleNotFoundError: No module named 'calc'`
+- **15.1** `unittest` — error: `NameError: name 'mock' is not defined`
+- **15.2** `pytest` (third-party, ubiquitous) — error: `ModuleNotFoundError: No module named 'pytest'`
+- **15.3** `doctest` — error: `ModuleNotFoundError: No module named 'calc'`
+- **15.4** `pdb`, the debugger — error: `SystemExit: 1`
+- **15.4** `pdb`, the debugger — error: `KeyError: 'missing'`
+- **15.5** `pdb` remote attach to a running process (Python 3.14) — error: `TimeoutError: block exceeded 5 s`
+- **15.5** `pdb` remote attach to a running process (Python 3.14) — error: `AttributeError: module '__main__' has no attribute 'counter'`
+- **15.6** CLI to inspect running asyncio tasks (Python 3.14) — error: `RuntimeError: WebAssembly stack switching not supported in this JavaScript runtime`
+- **15.7** Logging vs print debugging — error: `NameError: name 'logging' is not defined`
+- **15.7** Logging vs print debugging — error: `NameError: name 'logging' is not defined`
+- **16.5** Entry points and console scripts — error: `PackageNotFoundError: No package metadata was found for greeter-demo`
+- **16.5** Entry points and console scripts — error: `ImportError: attempted relative import with no known parent package`
+- **17.2** The context manager protocol in depth — error: `NameError: name 'names' is not defined`
+- **17.2** The context manager protocol in depth — error: `RuntimeError: WebAssembly stack switching not supported in this JavaScript runtime`
+- **17.3** Abstract Syntax Trees (`ast`) — error: `NameError: name 'ast' is not defined`
+- **17.3** Abstract Syntax Trees (`ast`) — error: `NameError: name 'ast' is not defined`
+- **17.3** Abstract Syntax Trees (`ast`) — error: `NameError: name 'ast' is not defined`
+- **17.3** Abstract Syntax Trees (`ast`) — error: `NameError: name 'ast' is not defined`
+- **17.3** Abstract Syntax Trees (`ast`) — error: `NameError: name 'ast' is not defined`
+- **17.4** Introspection (`inspect`) — error: `NameError: name 'inspect' is not defined`
+- **17.4** Introspection (`inspect`) — error: `NameError: name 'inspect' is not defined`
+- **17.4** Introspection (`inspect`) — error: `NameError: name 'inspect' is not defined`
+- **17.4** Introspection (`inspect`) — error: `NameError: name 'inspect' is not defined`
+- **17.4** Introspection (`inspect`) — error: `NameError: name 'inspect' is not defined`
+- **17.5** Monkey patching — error: `NameError: name 'Svc' is not defined`
+- **17.5** Monkey patching — error: `NameError: name 'Svc' is not defined`
+- **17.5** Monkey patching — error: `NameError: name 'Svc' is not defined`
+- **17.6** Duck typing vs structural typing — error: `NameError: name 'Robot' is not defined`
+- **17.6** Duck typing vs structural typing — error: `NameError: name 'Quacker' is not defined`
+- **17.8** C extensions and the C API *(conceptual, with a tiny working example)* — error: `ModuleNotFoundError: No module named 'fastsum'`
+- **17.9** Global vs per-interpreter state — error: `RuntimeError: can't start new thread`
+- **17.9** Global vs per-interpreter state — error: `ModuleNotFoundError: No module named '_interpreters'`
